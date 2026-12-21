@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fisch Guardian</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06182b;--band:#0b2440;--card:#0f2d4f;--ink:#e8f3ff;--dim:#8fb0cf;--sea:#2bc4d8;--gold:#ffc94a;--bad:#ff5d6c;--ok:#4fe08c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Fredoka,system-ui,sans-serif}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0}
+h2{font-size:22px;margin:0 0 12px}
+main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+header{background:linear-gradient(180deg,#0c3a63,#06182b);padding:22px 16px 26px}
+header .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;font-weight:700;background:#123a60}
+.badge i{width:11px;height:11px;border-radius:50%;background:var(--dim)}
+.st-fishing i{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.st-bad{background:#4a1220}.st-bad i{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.st-warn{background:#47380f}.st-warn i{background:var(--gold)}
+.sub{color:var(--dim);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
+.fig{background:var(--card);border-radius:14px;padding:12px 14px}
+.fig .big{font-size:32px;font-weight:700;line-height:1.1}
+.fig .lab{color:var(--dim);font-size:13px}
+.fig.hero{background:var(--sea);color:#04212b}.fig.hero .lab{color:#04394a}
+section{background:var(--band);border-radius:16px;padding:16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid2 section{margin:0}
+.row{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bar{height:14px;border-radius:7px;background:#163c63;overflow:hidden}.bar b{display:block;height:100%;border-radius:7px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;gap:10px;justify-content:space-between;padding:7px 0;border-bottom:1px solid #173d64;font-size:14px}
+ul.list li:last-child{border:0}
+.t{color:var(--dim);white-space:nowrap}
+.lost{color:var(--bad)}
+.hours{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:6px}
+.hours div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;height:100%;font-size:11px;color:var(--dim)}
+.hours span{width:100%;border-radius:4px 4px 0 0;background:var(--sea);min-height:2px}
+.hours span.l{background:var(--bad);border-radius:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid #173d64;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:600}
+tr.best td{color:var(--gold)}
+.keybox{max-width:520px;margin:40px auto;background:var(--band);padding:20px;border-radius:16px}
+input,button{font:inherit;font-size:16px;border-radius:10px;border:1px solid #2a5a88;background:#0a213b;color:var(--ink);padding:10px 12px;min-height:44px}
+button{background:var(--sea);color:#04212b;border:0;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide{display:none}
+small.n{color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<div id="ask" class="keybox hide">
+  <h1>Fisch Guardian</h1>
+  <p>Paste your key (the part after # in your link, in <b>Your links.txt</b> on the PC).</p>
+  <form id="kf"><input id="key" autocomplete="off" placeholder="your key" style="width:100%"><p><button>Open</button></p></form>
+</div>
+<div id="app" class="hide">
+<header><div class="in">
+  <div><h1>Fisch Guardian</h1><div class="sub" id="upd">loading…</div></div>
+  <div class="badge" id="badge"><i></i><span id="stxt">…</span></div>
+</div></header>
+<main>
+  <div class="figs" id="figs"></div>
+  <div class="grid2">
+    <section><h2>Catches per hour</h2><div class="hours" id="hours"></div><small class="n">blue = caught, red = lost</small></section>
+    <section><h2>Rarity</h2><div id="rar"></div></section>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <section><h2>Latest fish</h2><ul class="list" id="last"></ul></section>
+    <section><h2>Alerts (last 12 h)</h2><ul class="list" id="alerts"></ul></section>
+  </div>
+  <section><h2>PC</h2><div class="figs" id="pc" style="margin:0"></div></section>
+  <section><h2>Sessions</h2><div class="hours" id="hgraph"></div><small class="n">fish per hour, each session (gold = your best)</small>
+    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Session</th><th>Hours</th><th>Caught</th><th>Lost</th><th>Per h</th><th>Rare+</th><th>C$</th><th>Levels</th><th>Drops</th></tr></thead><tbody id="hist"></tbody></table></div>
+  </section>
+  <p class="sub">Updates every 5 min from the PC. Page checks every minute while open. <a href="#" id="forget" style="color:var(--dim)">Use another key</a></p>
+</main>
+</div>
+<script>
+{
+const NTFY='https://ntfy.sh';
+const RCOL={Trash:'#7d8a96',Common:'#c9d4de',Uncommon:'#4fe08c',Unusual:'#b18cff',Rare:'#3fa2ff',Legendary:'#ffb02e',Mythical:'#ff4f9a',Exotic:'#ff6f3c',Secret:'#2fe0d0',Limited:'#ffd84a',Special:'#e18cff',Extinct:'#c28b5a',Relic:'#d9c27a',Gemstone:'#6ff0ff',Fragment:'#a0a0ff',Apex:'#ff3b3b','Divine Secret':'#fff07a',Unknown:'#5d7894'};
+const RANK=['Divine Secret','Apex','Secret','Exotic','Mythical','Limited+','Relic','Gemstone','Fragment','Legendary','Limited','Special','Extinct','Rare','Unusual','Uncommon','Common','Trash','Seed','Unknown'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n0=x=>x==null?'–':Number(x).toLocaleString();
+const hm=e=>new Date(e*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const day=e=>new Date(e*1000).toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'});
+const ago=e=>{const m=Math.round((Date.now()/1000-e)/60);return m<1?'just now':m<60?m+' min ago':Math.floor(m/60)+' h '+(m%60)+' min ago'};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let key=(location.hash||'').slice(1).replace(/[^a-z0-9]/gi,'')||store.get('fg-key')||'';
+let timer;
+function start(){
+  if(!key){$('ask').classList.remove('hide');$('app').classList.add('hide');return}
+  store.set('fg-key',key);$('ask').classList.add('hide');$('app').classList.remove('hide');
+  load();clearInterval(timer);timer=setInterval(()=>{if(document.visibilityState==='visible')load()},60000);
+}
+async function poll(topic,since){
+  const r=await fetch(`${NTFY}/${topic}/json?poll=1&since=${since}`,{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  return (await r.text()).split('\n').filter(Boolean).map(l=>JSON.parse(l)).filter(m=>m.event==='message');
+}
+async function load(){
+  try{
+    const [d,a]=await Promise.all([poll('fg-'+key+'-d','latest'),poll('fg-'+key,'12h').catch(()=>[])]);
+    if(!d.length){$('upd').textContent='No data yet. Start the Guardian on the PC (it sends every 5 min).';return}
+    let s;try{s=JSON.parse(d[d.length-1].message)}catch(e){$('upd').textContent='Bad data';return}
+    draw(s,a);
+  }catch(e){$('upd').textContent='Cannot reach ntfy.sh right now ('+e.message+'). Will retry.'}
+}
+function fig(lab,val,cls=''){return `<div class="fig ${cls}"><div class="big">${esc(val)}</div><div class="lab">${esc(lab)}</div></div>`}
+function draw(s,alerts){
+  const S=s.s||{},now=Date.now()/1000,stale=now-s.at>15*60&&s.state!=='ended';
+  const st=stale?'offline':s.state;
+  const names={fishing:'Fishing',disconnected:'DISCONNECTED',idle:'Not fishing','roblox-closed':'Roblox closed',covered:'Roblox not in front',starting:'Starting',ended:'Session ended',offline:'Guardian offline'};
+  const cls=st==='fishing'?'st-fishing':['disconnected','roblox-closed','offline'].includes(st)?'st-bad':'st-warn';
+  $('badge').className='badge '+cls;
+  $('stxt').textContent=(names[st]||st)+(st!=='fishing'&&s.since?' since '+hm(s.since):'');
+  $('upd').textContent=`Updated ${ago(s.at)} · session from ${hm(S.start)} (${((Math.min(now,s.state==='ended'?s.at:now)-S.start)/3600).toFixed(1)} h)`+(s.state!=='ended'&&s.end?` · runs until ${hm(s.end)}`:'');
+  const hrs=Math.max(.1,((s.state==='ended'?s.at:s.at)-S.start)/3600),tot=(S.c||0)+(S.l||0);
+  const dm=S.m!=null&&S.m0!=null?S.m-S.m0:null,dl=S.lv!=null&&S.lv0!=null?S.lv-S.lv0:null;
+  $('figs').innerHTML=fig('caught',n0(S.c),'hero')+fig('lost',n0(S.l))+fig('per hour',(S.c/hrs).toFixed(1))+fig('landed',tot?Math.round(100*S.c/tot)+'%':'–')+fig('rare+',n0(S.rare))
+    +fig('C$ gained',dm==null?'–':(dm>=0?'+':'')+n0(dm))+fig('level',S.lv==null?'–':S.lv+(dl?` (+${dl})`:''))+fig('XP seen',n0(S.xp))+fig('perfect',n0(S.pf));
+  // hours
+  const hr=s.hr||[],mx=Math.max(1,...hr.map(h=>h[1]+h[2]));
+  $('hours').innerHTML=hr.length?hr.map(h=>`<div title="${h[1]} caught, ${h[2]} lost"><b style="color:var(--ink);font-weight:600">${h[1]}</b><span class="l" style="height:${100*h[2]/mx}%"></span><span style="height:${100*h[1]/mx}%"></span>${new Date(h[0]*1000).getHours()}h</div>`).join(''):'<small class="n">no catches yet</small>';
+  // rarity
+  const r=Object.entries(S.r||{}).sort((a,b)=>RANK.indexOf(a[0])-RANK.indexOf(b[0])),rm=Math.max(1,...r.map(x=>x[1]));
+  $('rar').innerHTML=r.length?r.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="bar"><b style="width:${100*v/rm}%;background:${RCOL[k]||'#5d7894'}"></b></div><span style="text-align:right">${v}</span></div>`).join(''):'<small class="n">no catches yet</small>';
+  // last
+  $('last').innerHTML=(s.last||[]).slice().reverse().map(c=>`<li><span>${c[5]?'':'<b class="lost">lost </b>'}<b style="color:${RCOL[c[2]]||'#c9d4de'}">${esc(c[1])}</b> ${c[4]?'<span class="t">'+esc(c[4])+'</span>':''}${c[6]?' ★':''}</span><span class="t">${c[3]?esc(c[3])+' kg · ':''}${hm(c[0])}</span></li>`).join('')||'<li class="t">nothing yet</li>';
+  // alerts
+  const al=alerts.filter(m=>!/started|test/i.test(m.title||'')).slice(-10).reverse();
+  $('alerts').innerHTML=al.map(m=>`<li><span><b>${esc(m.title||'')}</b><br><span class="t">${esc(m.message||'')}</span></span><span class="t">${hm(m.time)}</span></li>`).join('')||'<li class="t">all quiet</li>';
+  // pc
+  $('pc').innerHTML=fig('FPS',S.fps==null?'–':Math.round(S.fps))+fig('GPU °C',S.gpu??'–')+fig('CPU %',S.cpu??'–')+fig('Roblox RAM MB',n0(S.ram))+fig('free RAM MB',n0(S.free))+fig('power',S.ch?'charger':S.bat!=null?'battery '+S.bat+'%':'–')+fig('macro',S.mac?'on':'OFF');
+  // history: merge into this device's memory so it grows past what the PC sends
+  let H={};try{H=JSON.parse(store.get('fg-hist-'+key)||'{}')}catch(e){}
+  for(const h of s.hist||[])if(h&&h[0])H[h[0]]=h;
+  H[S.start]=[S.start,s.at,S.c,S.l,dm,dl,S.rare,S.dc,S.xp];
+  store.set('fg-hist-'+key,JSON.stringify(H));
+  const L=Object.values(H).sort((a,b)=>a[0]-b[0]).slice(-60),ph=h=>h[2]/Math.max(.1,(h[1]-h[0])/3600);
+  const real=L.filter(h=>(h[1]-h[0])>1800),best=real.length?real.reduce((a,b)=>ph(b)>ph(a)?b:a):null,pm=Math.max(1,...L.map(ph));
+  $('hgraph').innerHTML=L.map(h=>`<div title="${day(h[0])}: ${ph(h).toFixed(1)}/h"><span style="height:${100*ph(h)/pm}%;${h===best?'background:var(--gold)':''}"></span>${new Date(h[0]*1000).getDate()}</div>`).join('');
+  $('hist').innerHTML=L.slice().reverse().map(h=>`<tr class="${h===best?'best':''}"><td>${day(h[0])} ${hm(h[0])}${h[0]===S.start&&s.state!=='ended'?' (now)':''}</td><td>${((h[1]-h[0])/3600).toFixed(1)}</td><td>${n0(h[2])}</td><td>${n0(h[3])}</td><td>${ph(h).toFixed(1)}</td><td>${n0(h[6])}</td><td>${h[4]==null?'–':n0(h[4])}</td><td>${h[5]??'–'}</td><td>${h[7]||0}</td></tr>`).join('');
+}
+$('kf').addEventListener('submit',e=>{e.preventDefault();key=$('key').value.trim().replace(/^.*#/,'').replace(/[^a-z0-9]/gi,'');start()});
+$('forget').addEventListener('click',e=>{e.preventDefault();store.set('fg-key','');key='';history.replaceState(null,'',location.pathname);start()});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1).replace(/[^a-z0-9]/gi,'');if(k){key=k;start()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&key)load()});
+start();
+}
+</script>
+</body>
+</html>
