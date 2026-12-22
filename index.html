@@ -170,7 +170,17 @@ function draw(s,alerts){
   const real=L.filter(h=>(h[1]-h[0])>1800),best=real.length?real.reduce((a,b)=>phf(b)>phf(a)?b:a):null,pm=Math.max(1,...L.map(phf));
   $('hgraph').innerHTML=L.map(h=>`<div title="${day(h[0])}: ${phf(h).toFixed(1)}/h"><span class="${h===best?'g':''}" style="height:${100*phf(h)/pm}%"></span>${new Date(h[0]*1000).getDate()}</div>`).join('');
   $('hist').innerHTML=L.slice().reverse().map(h=>`<tr class="${h===best?'best':''}"><td>${day(h[0])} ${hm(h[0])}${h[0]===S.start&&s.state!=='ended'?' (now)':''}</td><td>${((h[1]-h[0])/3600).toFixed(1)}</td><td>${n0(h[2])}</td><td>${n0(h[3])}</td><td>${phf(h).toFixed(1)}</td><td>${n0(h[6])}</td><td>${h[4]==null?'–':n0(h[4])}</td><td>${h[5]??'–'}</td><td>${h[7]||0}</td></tr>`).join('');
-  talk(st,S);
+  talk(st,S);ownerHooks(st,S);
+}
+// Owner pop-up (shared component from Frikzypedia: window.OwnerPopup.show(opts) once it's loaded)
+const NEED={disconnected:'Roblox got disconnected: the macro needs you',['roblox-closed']:'Roblox closed: restart it and the macro',idle:'No fishing for a while: check the macro',offline:'The Guardian stopped sending: check the PC'};
+function owner(kind,text){const o=window.OwnerPopup;if(o&&o.show)o.show({kind,text});}
+let welcomed=false,lastNeed='';
+function ownerHooks(st,S){
+  if(!welcomed){welcomed=true;let seen=null;try{seen=sessionStorage.getItem('fg-welcome')}catch(e){}
+    if(!seen){owner('welcome',st==='fishing'?`${n0(S.c)} fish so far tonight`:'');try{sessionStorage.setItem('fg-welcome','1')}catch(e){}}}
+  if(NEED[st]&&lastNeed!==st)owner('action',NEED[st]);
+  lastNeed=NEED[st]?st:'';
 }
 // Bobby's lines + Frikzy peeking in now and then
 function talk(st,S){
