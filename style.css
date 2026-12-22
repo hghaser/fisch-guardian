@@ -153,7 +153,7 @@ tr.best td{color:var(--warn);font-weight:700}
 .peek.show{left:0}.peek img{width:140px;height:auto}
 @media (prefers-reduced-motion:reduce){.peek,.buddy .say{transition:none}}
 /* hero = TTC logo in a dark Notepad window (same as Frikzypedia) */
-.logowin{position:relative;width:min(620px,94vw);margin:4px auto 6px;border-radius:12px;background:#202020;color:#e9e9e9;text-align:left;
+.logowin{position:relative;width:min(620px,94vw);margin:4px auto 6px;border-radius:12px;background:#232426;color:#e9e9e9;text-align:left;
   box-shadow:0 18px 40px rgb(0 0 0 / .28),0 0 0 1px rgb(255 255 255 / .06) inset;transform:rotate(-1.2deg);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
 .lw-bar{display:flex;align-items:center;gap:10px;height:38px;padding-left:12px;font:500 13.5px/1 'Segoe UI',var(--font);border-radius:12px 12px 0 0}
 .lw-bar img{border-radius:4px}
@@ -161,7 +161,7 @@ tr.best td{color:var(--warn);font-weight:700}
 .lw-btns b{width:44px;height:38px;display:grid;place-items:center;font-weight:400;font-size:13px;color:#cfcfcf}
 .lw-btns b:last-child{border-top-right-radius:12px}.lw-btns b:last-child:hover{background:#c42b1c;color:#fff}
 .lw-menu{display:flex;gap:22px;padding:2px 16px 8px;font:400 13.5px/1.2 'Segoe UI',var(--font);color:#cfcfcf}
-.lw-body{position:relative;overflow:hidden;background:#202020;border-top:1px solid #2c2c2c}
+.lw-body{position:relative;overflow:hidden;background:#232426;border-top:1px solid #2c2c2c}
 .lw-body .logoimg{display:block;width:100%;height:auto}
 .lw-status{display:flex;border-top:1px solid #333;font:400 12.5px/1 'Segoe UI',var(--font);color:#bdbdbd;border-radius:0 0 12px 12px;overflow:hidden}
 .lw-status span{padding:9px 14px;border-right:1px solid #333;white-space:nowrap}
