@@ -96,3 +96,5 @@ main{position:relative}
 @media(prefers-color-scheme:dark){body{background:var(--bg)}}
 @media(prefers-reduced-motion:reduce){.peek{transition:none}}
 @media(max-width:600px){.peek{bottom:70px}.statusbox{width:100%;justify-content:space-between}}
+.bobby{width:28px;height:28px;vertical-align:-5px;margin-right:2px}
+@media(prefers-reduced-motion:no-preference){.bobby{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(6deg)}}}

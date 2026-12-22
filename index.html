@@ -16,7 +16,7 @@
 <div class="band"><header>
   <div class="brand"><img class="logoimg" src="art/logo.jpg" alt="fisch guardian" width="924" height="520"><div class="sub" id="upd">loading…</div></div>
   <div class="statusbox">
-    <img class="finstate" id="finimg" src="art/fin-wave.png" alt="" width="200" height="210">
+    <img class="finstate" id="finimg" src="art/frikzy-wave.png" alt="" width="200" height="210">
     <div class="win" id="win"><div class="bar"><i></i>status.png<span class="x">–□×</span></div><div class="body"><span class="dot"></span><span id="stxt">…</span></div><small id="ssub"></small></div>
   </div>
 </header></div>
@@ -28,7 +28,7 @@
   </div>
   <div id="app" class="hide">
     <div class="hero">
-      <div class="card big" style="margin:0"><img class="herofin" src="art/fin-fish.png" alt="" width="341" height="354"><div class="n" id="caught">0</div><div class="l">fish caught</div><div class="n2" id="caughtsub"></div></div>
+      <div class="card big" style="margin:0"><img class="herofin" src="art/frikzy-fish.png" alt="" width="341" height="354"><div class="n" id="caught">0</div><div class="l">fish caught</div><div class="n2" id="caughtsub"></div></div>
       <div class="tiles" id="tiles"></div>
     </div>
     <div class="grid2">
@@ -36,7 +36,7 @@
       <section class="card"><h2>rarity</h2><div id="rar"></div></section>
     </div>
     <div class="grid2">
-      <section class="card"><h2>latest fish</h2><ul class="fish" id="last"></ul></section>
+      <section class="card"><h2><img class="bobby" src="art/bobby.png" alt="" width="28" height="28"> latest fish</h2><ul class="fish" id="last"></ul></section>
       <section class="card"><h2>alerts <span class="n2">last 12 h</span></h2><ul class="fish" id="alerts"></ul></section>
     </div>
     <section class="card"><h2>pc</h2><div class="tiles" id="pc"></div></section>
@@ -46,7 +46,7 @@
     <p class="foot">updates every 5 min from the PC · this page checks every minute · <a href="#" id="forget">use another key</a></p>
   </div>
 </main>
-<div class="peek" id="peek" aria-hidden="true"><div class="bubble" id="bubble"></div><img src="art/fin-peek.png" alt="" width="232" height="302"></div>
+<div class="peek" id="peek" aria-hidden="true"><div class="bubble" id="bubble"></div><img src="art/frikzy-peek.png" alt="" width="232" height="302"></div>
 <script>
 {
 const NTFY='https://ntfy.sh';
@@ -86,7 +86,7 @@ function draw(s,alerts){
   const names={fishing:'fishing',disconnected:'DISCONNECTED',idle:'not fishing','roblox-closed':'roblox closed',covered:'roblox not in front',starting:'starting',ended:'session ended',offline:'guardian offline'};
   $('win').className='win '+(st==='fishing'?'st-fishing pulse':['disconnected','roblox-closed','offline'].includes(st)?'st-bad':'st-warn');
   $('stxt').textContent=names[st]||st;
-  $('finimg').src='art/'+({fishing:'fin-happy',idle:'fin-sleep',ended:'fin-wave',starting:'fin-wave',covered:'fin-confused'}[st]||'fin-confused')+'.png';
+  $('finimg').src='art/'+({fishing:'frikzy-happy',idle:'frikzy-sleep',ended:'frikzy-wave',starting:'frikzy-wave',covered:'frikzy-confused'}[st]||'frikzy-confused')+'.png';
   peekLine(st,S);
   $('ssub').textContent=st==='fishing'?'since '+hm(s.since):s.since?'since '+hm(stale?s.at:s.since):'';
   const end=s.state==='ended'?s.at:now,hrs=Math.max(.1,(end-S.start)/3600),tot=(S.c||0)+(S.l||0);
