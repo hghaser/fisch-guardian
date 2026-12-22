@@ -152,3 +152,29 @@ tr.best td{color:var(--warn);font-weight:700}
 .peek{position:fixed;left:-150px;top:42%;z-index:29;width:140px;transition:left .55s cubic-bezier(.3,1.4,.5,1)}
 .peek.show{left:0}.peek img{width:140px;height:auto}
 @media (prefers-reduced-motion:reduce){.peek,.buddy .say{transition:none}}
+/* hero = TTC logo in a dark Notepad window (same as Frikzypedia) */
+.logowin{position:relative;width:min(620px,94vw);margin:4px auto 6px;border-radius:12px;background:#202020;color:#e9e9e9;text-align:left;
+  box-shadow:0 18px 40px rgb(0 0 0 / .28),0 0 0 1px rgb(255 255 255 / .06) inset;transform:rotate(-1.2deg);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.lw-bar{display:flex;align-items:center;gap:10px;height:38px;padding-left:12px;font:500 13.5px/1 'Segoe UI',var(--font);border-radius:12px 12px 0 0}
+.lw-bar img{border-radius:4px}
+.lw-btns{margin-left:auto;display:flex;font-style:normal}
+.lw-btns b{width:44px;height:38px;display:grid;place-items:center;font-weight:400;font-size:13px;color:#cfcfcf}
+.lw-btns b:last-child{border-top-right-radius:12px}.lw-btns b:last-child:hover{background:#c42b1c;color:#fff}
+.lw-menu{display:flex;gap:22px;padding:2px 16px 8px;font:400 13.5px/1.2 'Segoe UI',var(--font);color:#cfcfcf}
+.lw-body{position:relative;overflow:hidden;background:#202020;border-top:1px solid #2c2c2c}
+.lw-body .logoimg{display:block;width:100%;height:auto}
+.lw-status{display:flex;border-top:1px solid #333;font:400 12.5px/1 'Segoe UI',var(--font);color:#bdbdbd;border-radius:0 0 12px 12px;overflow:hidden}
+.lw-status span{padding:9px 14px;border-right:1px solid #333;white-space:nowrap}
+.lw-status span:nth-child(2){flex:1;color:#ffd27a}.lw-status span:last-child{border-right:0}
+.lw-frikzy{position:absolute;left:-92px;bottom:-16px;width:150px;height:auto;transform:rotate(1.2deg);pointer-events:none;filter:drop-shadow(0 8px 12px rgb(0 0 0 / .25))}
+.lw-bobby{position:absolute;right:18px;top:-44px;transform:rotate(1.2deg);pointer-events:none}.lw-bobby svg{width:46px;height:auto}
+@media (max-width:1000px){.lw-frikzy{left:-14px;bottom:-34px;width:104px}}
+@media (max-width:760px){.logowin{transform:none}.lw-menu{display:none}.lw-status span:first-child,.lw-status span:last-child{display:none}.lw-bar span{font-size:12.5px}.lw-frikzy{left:-6px;bottom:-30px;width:84px}.lw-bobby{right:10px;top:-34px}.lw-bobby svg{width:36px}}
+/* mascot animation (same as Frikzypedia) */
+.mascot{overflow:visible}.mascot.idle{animation:idleBob 2.8s ease-in-out infinite}
+.mascot .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.bobby.wave .arm-r{transform-box:view-box;transform-origin:52px 42px;animation:waveArm 1.2s ease-in-out infinite alternate}
+@keyframes idleBob{50%{transform:translateY(3px)}}@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}@keyframes waveArm{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.buddy svg{animation:none}
+@media (prefers-reduced-motion:reduce){.mascot,.mascot *,.logowin{animation:none!important}}
+@media (max-width:760px){.hdr{gap:2px}.hdr .hbtn{padding:0 7px;font-size:13px}.hsep{display:none}#liveTxt{max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.live b{display:none}.lw-frikzy{bottom:-44px}}
