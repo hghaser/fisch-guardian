@@ -74,13 +74,13 @@
     </div>
 
     <div class="feed">
-      <div class="fbox" style="--c:#16a34a"><small>Latest</small><h3>Fish</h3><div class="in"><ul class="list" id="last"></ul></div></div>
-      <div class="fbox" style="--c:var(--primary)"><small>Tonight</small><h3>Catches per hour</h3><div class="in"><div class="chart" id="hours"></div><div style="font-size:12px;color:var(--muted);margin-top:6px">blue = caught · red = lost</div></div></div>
-      <div class="fbox" style="--c:#c2410c"><small>Last 12 h</small><h3>Alerts</h3><div class="in"><ul class="list" id="alerts"></ul></div></div>
+      <div class="fbox" style="--c:#16a34a;--bh:150"><small>Latest</small><h3>Fish</h3><div class="in"><ul class="list" id="last"></ul></div></div>
+      <div class="fbox" style="--c:var(--primary);--bh:255"><small>Tonight</small><h3>Catches per hour</h3><div class="in"><div class="chart" id="hours"></div><div style="font-size:12px;color:var(--muted);margin-top:6px">blue = caught · red = lost</div></div></div>
+      <div class="fbox" style="--c:#c2410c;--bh:25"><small>Last 12 h</small><h3>Alerts</h3><div class="in"><ul class="list" id="alerts"></ul></div></div>
     </div>
   </div>
 
-  <div class="win">
+  <div class="win stats">
     <div class="grid2">
       <div><h2 class="ruled" style="margin-top:0">Rarity</h2><div class="panel" id="rar"></div></div>
       <div id="pc"><h2 class="ruled" style="margin-top:0">PC</h2><div class="kv" id="pcv"></div></div>
@@ -174,7 +174,10 @@ function draw(s,alerts){
 }
 // Owner pop-up (shared component from Frikzypedia: window.OwnerPopup.show(opts) once it's loaded)
 const NEED={disconnected:'Roblox got disconnected: the macro needs you',['roblox-closed']:'Roblox closed: restart it and the macro',idle:'No fishing for a while: check the macro',offline:'The Guardian stopped sending: check the PC'};
-function owner(kind,text){const o=window.OwnerPopup;if(o&&o.show)o.show({kind,text});}
+const OWNER_POPUP=false;   // turn on once Frikzy OKs the Gemini OWNER art (owner-toast.js)
+function owner(kind,text){const o=window.OwnerToast;if(!OWNER_POPUP||!o||!o.show)return;
+  if(kind==='welcome')o.show({name:'Frikzy',site:'Fisch Guardian',icon:'<img src="art/frikzy/head-happy.webp" alt="">'});
+  else o.show({mode:'needed',message:text});}
 let welcomed=false,lastNeed='';
 function ownerHooks(st,S){
   if(!welcomed){welcomed=true;let seen=null;try{seen=sessionStorage.getItem('fg-welcome')}catch(e){}

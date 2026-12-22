@@ -178,3 +178,15 @@ tr.best td{color:var(--warn);font-weight:700}
 .buddy svg{animation:none}
 @media (prefers-reduced-motion:reduce){.mascot,.mascot *,.logowin{animation:none!important}}
 @media (max-width:760px){.hdr{gap:2px}.hdr .hbtn{padding:0 7px;font-size:13px}.hsep{display:none}#liveTxt{max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.live b{display:none}.lw-frikzy{bottom:-44px}}
+/* studded bricks: classic Roblox stud strip on top of every window (same as Frikzypedia); hue per section via --bh */
+:root{--bh:80}
+.win::after,.fbox::before{--b:oklch(.82 .15 var(--bh));--bhi:oklch(.92 .1 var(--bh));--blo:oklch(.66 .15 var(--bh));--bsh:oklch(.5 .13 var(--bh));
+  content:'';display:block;height:18px;border-bottom:3px solid #1b1b2f;
+  background:radial-gradient(circle at 10px 6px,rgb(255 255 255 / .85) 0 1.5px,transparent 2.2px),radial-gradient(circle at 12px 8px,var(--bhi) 0 2.5px,var(--b) 4.8px,#1b1b2f 5.4px 6.6px,transparent 7px),radial-gradient(circle at 12px 10.5px,var(--bsh) 0 6.2px,transparent 6.8px),linear-gradient(var(--bhi),var(--b) 55%,var(--blo));
+  background-size:24px 18px,24px 18px,24px 18px,100% 100%;background-repeat:repeat-x,repeat-x,repeat-x,no-repeat;background-position:center top,center top,center top,0 0}
+.win::after{position:absolute;top:0;left:0;right:0;border-radius:calc(var(--radius) - 5px) calc(var(--radius) - 5px) 0 0;pointer-events:none}
+.win{padding-top:46px}
+.fbox::before{height:13px;margin:-16px -16px 12px;background-size:20px 13px,20px 13px,20px 13px,100% 100%;
+  background-image:radial-gradient(circle at 8.5px 4.5px,rgb(255 255 255 / .85) 0 1.2px,transparent 1.8px),radial-gradient(circle at 10px 6px,var(--bhi) 0 2px,var(--b) 3.8px,#1b1b2f 4.3px 5.4px,transparent 5.8px),radial-gradient(circle at 10px 8px,var(--bsh) 0 5px,transparent 5.6px),linear-gradient(var(--bhi),var(--b) 55%,var(--blo))}
+.win.stats{--bh:255}
+@media (max-width:1119px){.win{padding-top:40px;border:0}.win::after{border-radius:14px 14px 0 0}}
