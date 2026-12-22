@@ -7,18 +7,19 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1e1e1f">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Sans+3:wght@700;800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ttc.css">
 </head>
 <body>
-<header>
-  <div>
-    <div class="logo"><div class="bar"><i></i>fisch_guardian.png<span class="x">–□×</span></div><div class="t">fisch <b>guardian</b></div></div>
-    <div class="sub" id="upd">loading…</div>
+<div class="band"><header>
+  <div class="brand"><img class="logoimg" src="art/logo.jpg" alt="fisch guardian" width="924" height="520"><div class="sub" id="upd">loading…</div></div>
+  <div class="statusbox">
+    <img class="finstate" id="finimg" src="art/fin-wave.png" alt="" width="200" height="210">
+    <div class="win" id="win"><div class="bar"><i></i>status.png<span class="x">–□×</span></div><div class="body"><span class="dot"></span><span id="stxt">…</span></div><small id="ssub"></small></div>
   </div>
-  <div class="win" id="win"><div class="bar"><i></i>status.png<span class="x">–□×</span></div><div class="body"><span class="dot"></span><span id="stxt">…</span></div><small id="ssub"></small></div>
-</header>
+</header></div>
 <main>
   <div id="ask" class="card hide" style="max-width:520px;margin:30px auto">
     <h2>enter your key</h2>
@@ -27,7 +28,7 @@
   </div>
   <div id="app" class="hide">
     <div class="hero">
-      <div class="card big" style="margin:0"><div class="n" id="caught">0</div><div class="l">fish caught</div><div class="n2" id="caughtsub"></div></div>
+      <div class="card big" style="margin:0"><img class="herofin" src="art/fin-fish.png" alt="" width="341" height="354"><div class="n" id="caught">0</div><div class="l">fish caught</div><div class="n2" id="caughtsub"></div></div>
       <div class="tiles" id="tiles"></div>
     </div>
     <div class="grid2">
@@ -45,6 +46,7 @@
     <p class="foot">updates every 5 min from the PC · this page checks every minute · <a href="#" id="forget">use another key</a></p>
   </div>
 </main>
+<div class="peek" id="peek" aria-hidden="true"><div class="bubble" id="bubble"></div><img src="art/fin-peek.png" alt="" width="232" height="302"></div>
 <script>
 {
 const NTFY='https://ntfy.sh';
@@ -84,6 +86,8 @@ function draw(s,alerts){
   const names={fishing:'fishing',disconnected:'DISCONNECTED',idle:'not fishing','roblox-closed':'roblox closed',covered:'roblox not in front',starting:'starting',ended:'session ended',offline:'guardian offline'};
   $('win').className='win '+(st==='fishing'?'st-fishing pulse':['disconnected','roblox-closed','offline'].includes(st)?'st-bad':'st-warn');
   $('stxt').textContent=names[st]||st;
+  $('finimg').src='art/'+({fishing:'fin-happy',idle:'fin-sleep',ended:'fin-wave',starting:'fin-wave',covered:'fin-confused'}[st]||'fin-confused')+'.png';
+  peekLine(st,S);
   $('ssub').textContent=st==='fishing'?'since '+hm(s.since):s.since?'since '+hm(stale?s.at:s.since):'';
   const end=s.state==='ended'?s.at:now,hrs=Math.max(.1,(end-S.start)/3600),tot=(S.c||0)+(S.l||0);
   $('upd').textContent=`updated ${ago(s.at)} · session from ${hm(S.start)} (${hrs.toFixed(1)} h)`+(s.state!=='ended'&&s.end?` · until ${hm(s.end)}`:'');
@@ -109,6 +113,16 @@ function draw(s,alerts){
   $('hgraph').innerHTML=L.map(h=>`<div title="${day(h[0])}: ${ph(h).toFixed(1)}/h"><span class="${h===best?'g':''}" style="height:${100*ph(h)/pm}%"></span>${new Date(h[0]*1000).getDate()}</div>`).join('');
   $('hist').innerHTML=L.slice().reverse().map(h=>`<tr class="${h===best?'best':''}"><td>${h===best?'':''}${day(h[0])} ${hm(h[0])}${h[0]===S.start&&s.state!=='ended'?' (now)':''}</td><td>${((h[1]-h[0])/3600).toFixed(1)}</td><td>${n0(h[2])}</td><td>${n0(h[3])}</td><td>${ph(h).toFixed(1)}</td><td>${n0(h[6])}</td><td>${h[4]==null?'–':n0(h[4])}</td><td>${h[5]??'–'}</td><td>${h[7]||0}</td></tr>`).join('');
 }
+function peekLine(st,S){
+  const L=st==='fishing'?[`${n0(S.c)} fish and still going!`,'the fish never stood a chance','reeling while you sleep 😴','another one! (I lost count, the Guardian didn\'t)']
+    :st==='disconnected'?['uh oh… Roblox kicked us','we got disconnected, check the PC!']
+    :st==='idle'?['zzz… no bites for a while','is the macro stuck?']
+    :st==='ended'?['session done, nice haul!','see you next session']
+    :['where did Roblox go?','put Roblox in front so I can count!'];
+  $('bubble').textContent=L[Math.floor(Math.random()*L.length)];
+  const p=$('peek');p.classList.remove('show');clearTimeout(peekLine.t);peekLine.t=setTimeout(()=>{p.classList.add('show');peekLine.h=setTimeout(()=>p.classList.remove('show'),7000)},1500);clearTimeout(peekLine.h);
+}
+$('peek').addEventListener('click',()=>$('peek').classList.remove('show'));
 $('kf').addEventListener('submit',e=>{e.preventDefault();key=$('key').value.trim().replace(/^.*#/,'').replace(/[^a-z0-9]/gi,'');start()});
 $('forget').addEventListener('click',e=>{e.preventDefault();store.set('fg-key','');key='';history.replaceState(null,'',location.pathname);start()});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1).replace(/[^a-z0-9]/gi,'');if(k){key=k;start()}});

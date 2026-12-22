@@ -75,3 +75,24 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .n2{color:var(--dim);font-size:13px}
 .foot{color:var(--dim);font-size:13px;text-align:center;margin-top:26px}
 @media(prefers-reduced-motion:no-preference){.pulse .dot{animation:p 1.8s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 7px rgba(22,163,74,0)}}}
+/* TTC band on top: dark charcoal with the Gemini logo, Fin shows the state */
+.band{background:radial-gradient(50% 120% at 22% 40%,rgba(61,139,255,.28),transparent 70%),radial-gradient(45% 120% at 70% 40%,rgba(255,194,26,.22),transparent 70%),#1f1f21;color:#e9ecf5;border-bottom:1px solid #000}
+.band header{padding:18px 16px 16px}
+.band .sub{color:#aeb4c8;margin-top:2px}
+.logoimg{display:block;width:min(460px,86vw);height:auto;margin:-10px 0 -18px -14px;mix-blend-mode:lighten}
+.statusbox{display:flex;align-items:flex-end;gap:4px}
+.finstate{width:clamp(96px,14vw,150px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.band .win{transform:rotate(2deg)}
+body{background:url(art/doodles.jpg) top center/1400px auto repeat-y,var(--bg)}
+main{position:relative}
+.big{position:relative;overflow:hidden}
+.herofin{position:absolute;right:-6px;bottom:-8px;width:clamp(110px,22%,170px);height:auto;pointer-events:none}
+.big .n,.big .l,.big .n2{position:relative;max-width:68%}
+/* Fin peeking from the right edge with a line */
+.peek{position:fixed;right:-160px;bottom:90px;width:150px;transition:right .5s cubic-bezier(.3,1.4,.5,1);z-index:5}
+.peek.show{right:-34px}
+.peek img{width:150px;height:auto;transform:rotate(-12deg)}
+.bubble{position:absolute;right:120px;top:-6px;width:190px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(20,28,64,.15)}
+@media(prefers-color-scheme:dark){body{background:var(--bg)}}
+@media(prefers-reduced-motion:reduce){.peek{transition:none}}
+@media(max-width:600px){.peek{bottom:70px}.statusbox{width:100%;justify-content:space-between}}
