@@ -2,7 +2,7 @@
    big centered sticker logo on a rainbow glow, colored "socialbutton" stats, photo pills, how-2 strip, feed boxes,
    tilted Comic Neue notes, old Roblox cursors. Dark = "ocean" theme, follows the phone/PC setting. */
 :root{
-  --font:'Figtree',system-ui,-apple-system,sans-serif; --head:'Source Sans 3',Helvetica,sans-serif; --fun:'Comic Neue','Figtree',sans-serif; --mono:'Roboto Mono',Consolas,monospace;
+  --font:'Figtree',system-ui,-apple-system,sans-serif; --head:'Source Sans 3',Helvetica,sans-serif; --fun:'Comic Neue','Figtree',sans-serif; --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
   --utg-hue:261.78; --primary:oklch(54.88% 0.2498 261.78); --emph:#282d52; --ink:#000; --muted:oklch(45% 0.04 262);
   --bg:oklch(0.95 0.07 262.29); --surface:#fff; --surface-2:oklch(0.8834 0.02 262.79); --surface-4:oklch(0.79 0.03 263);
   --window:oklch(0.9351 0.0309 261.78 / 85%); --window-border:oklch(0 0 0 / .2); --line:oklch(0 0 0 / .1); --radius:12px; --shadow:0 4px 6px rgb(0 0 0 / .1);
